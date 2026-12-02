@@ -24,3 +24,7 @@ No download URL, package name, install command or compatibility claim is adverti
 ## License
 
 Proposed MIT license: see [LICENSE.proposed](LICENSE.proposed). Adoption and publication require the repository owner's decision.
+
+## Review-only catalog
+
+See [catalog and security review](docs/CATALOG.md). No plugin is approved or installable through this repository.
