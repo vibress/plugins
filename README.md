@@ -28,3 +28,7 @@ Proposed MIT license: see [LICENSE.proposed](LICENSE.proposed). Adoption and pub
 ## Review-only catalog
 
 See [catalog and security review](docs/CATALOG.md). No plugin is approved or installable through this repository.
+
+## Reference examples
+
+See [reference plugin examples](examples/README.md) (including [`hello-public`](examples/hello-public/README.md), imported from `vibress/vibress` @ `9b45e0278845c80448744e3a3926ef91d0acdab7`). Reference examples are source-only and are not approved catalog entries.
