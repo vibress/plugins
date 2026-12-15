@@ -11,7 +11,7 @@ class CatalogTests(unittest.TestCase):
                         artifactSha256="b"*64, license="MIT", capabilities=["content.read"],
                         status="candidate", review=dict(coreRevision="c"*40,
                         gates={g: dict(result="not-run", evidenceSha256=None) for g in c.GATES}))
-        self.data = dict(schemaVersion=1, coreTag="v1.1.0", sdkApiVersion="1.0.0",
+        self.data = dict(schemaVersion=1, coreTag="main", sdkApiVersion="1.0.0",
                          sdkPackageVersion="1.1.0", candidates=[self.row])
     def test_valid(self):
         self.assertEqual(c.lint(self.data), {"candidates":1,"approved":0})
