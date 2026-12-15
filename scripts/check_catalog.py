@@ -25,7 +25,7 @@ def match(pattern, value):
 def lint(data):
     require(isinstance(data, dict) and set(data) == {"schemaVersion", "coreTag", "sdkApiVersion", "sdkPackageVersion", "candidates"}, "Invalid catalog")
     require(type(data["schemaVersion"]) is int and data["schemaVersion"] == 1 and
-            (data["coreTag"], data["sdkApiVersion"], data["sdkPackageVersion"]) == ("v1.1.0", "1.0.0", "1.1.0"), "Unsupported SDK baseline")
+            (data["coreTag"], data["sdkApiVersion"], data["sdkPackageVersion"]) == ("main", "1.0.0", "1.1.0"), "Unsupported SDK baseline")
     require(isinstance(data["candidates"], list), "Invalid candidates")
     seen = set()
     for row in data["candidates"]:

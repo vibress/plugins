@@ -1,6 +1,6 @@
 # Plugin catalog — review-only foundation
 
-Reference: [SDK source at Core v1.1.0](https://github.com/vibress/vibress/blob/v1.1.0/packages/plugin-sdk/src/index.ts) and [trusted-code model](https://github.com/vibress/vibress/blob/v1.1.0/docs/08-plugins/plugin-system.md). The SDK package is private, version 1.1.0; its actual API constant is 1.0.0. Use the actual dot-delimited capability registry, not older examples with colon-delimited names. Registry membership is not proof a capability is implemented or safely enforced.
+Reference: [SDK source on Core main](https://github.com/vibress/vibress/blob/main/packages/plugin-sdk/src/index.ts) and [trusted-code model](https://github.com/vibress/vibress/blob/main/docs/08-plugins/plugin-system.md). The SDK package is private, version 1.1.0; its actual API constant is 1.0.0. Use the actual dot-delimited capability registry, not older examples with colon-delimited names. Registry membership is not proof a capability is implemented or safely enforced.
 
 V1 is trusted bundled code, not an uploadable plugin marketplace. No runtime npm installation, remote code loading, sandbox claim, or independent SDK publication. Core owns manifest validation, execution, secrets and permissions. Only public SDK imports are allowed. Do not submit secrets or production data.
 
