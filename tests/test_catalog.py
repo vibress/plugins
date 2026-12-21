@@ -24,6 +24,9 @@ class CatalogTests(unittest.TestCase):
     def test_unknown_capability(self):
         self.row["capabilities"]=["content:read"]
         with self.assertRaises(ValueError): c.lint(self.data)
+    def test_extension_capabilities_accepted(self):
+        self.row["capabilities"]=["extension.routes.public","extension.routes.admin","admin.navigation"]
+        self.assertEqual(c.lint(self.data), {"candidates":1,"approved":0})
     def test_duplicate_capability(self):
         self.row["capabilities"]*=2
         with self.assertRaises(ValueError): c.lint(self.data)
