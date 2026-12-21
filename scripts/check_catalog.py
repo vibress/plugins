@@ -5,7 +5,35 @@ from pathlib import Path
 import sys
 
 ROOT = Path(__file__).resolve().parents[1]
-CAPABILITIES = set(["content.read","content.write","posts.read","media.read","media.write","publication.read","publication.write","settings.read","settings.read-own","settings.write-own","email.send","webhook.emit","webhooks.register","analytics.read","events.subscribe","events.read","storage.provider","admin.navigation"])
+CAPABILITIES = set([
+    "content.read",
+    "content.write",
+    "posts.read",
+    "media.read",
+    "media.write",
+    "publication.read",
+    "publication.write",
+    "settings.read",
+    "settings.read-own",
+    "settings.write-own",
+    "email.send",
+    "webhook.emit",
+    "webhooks.register",
+    "analytics.read",
+    "events.subscribe",
+    "events.read",
+    "storage.provider",
+    "admin.navigation",
+    "extension.entitlements.plan.read",
+    "extension.member_storage.read",
+    "extension.member_storage.write",
+    "extension.members.self.read",
+    "extension.routes.admin",
+    "extension.routes.member",
+    "extension.routes.public",
+    "extension.storage.read",
+    "extension.storage.write",
+])
 GATES = set(["source-rights","sdk-boundary","capabilities","secrets","publication-isolation","lifecycle-failure","supply-chain","operator-review"])
 
 def require(ok, message):
