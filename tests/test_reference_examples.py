@@ -20,6 +20,9 @@ class ReferenceExamplesTests(unittest.TestCase):
         self.assertEqual(pkg["type"], "module")
         self.assertEqual(pkg["main"], "./dist/index.mjs")
         self.assertIn("@vibress/plugin-sdk", pkg["peerDependencies"])
+        peer = pkg["peerDependencies"]["@vibress/plugin-sdk"]
+        self.assertIn("^1.0.0", peer)
+        self.assertIn("1.2.0-rc.2", peer)
         source = (HELLO_PUBLIC / "src" / "index.ts").read_text(encoding="utf-8")
         self.assertIn('entrypoint: "dist/index.mjs"', source)
 
