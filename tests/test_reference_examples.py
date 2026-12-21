@@ -1,3 +1,4 @@
+import json
 import re
 import unittest
 from pathlib import Path
@@ -10,6 +11,17 @@ class ReferenceExamplesTests(unittest.TestCase):
     def test_hello_public_files_exist(self):
         self.assertTrue((HELLO_PUBLIC / "README.md").is_file())
         self.assertTrue((HELLO_PUBLIC / "src" / "index.ts").is_file())
+        self.assertTrue((HELLO_PUBLIC / "package.json").is_file())
+        self.assertTrue((HELLO_PUBLIC / "tsconfig.json").is_file())
+
+    def test_hello_public_package_matches_entrypoint(self):
+        pkg = json.loads((HELLO_PUBLIC / "package.json").read_text(encoding="utf-8"))
+        self.assertTrue(pkg["private"])
+        self.assertEqual(pkg["type"], "module")
+        self.assertEqual(pkg["main"], "./dist/index.mjs")
+        self.assertIn("@vibress/plugin-sdk", pkg["peerDependencies"])
+        source = (HELLO_PUBLIC / "src" / "index.ts").read_text(encoding="utf-8")
+        self.assertIn('entrypoint: "dist/index.mjs"', source)
 
     def test_hello_public_uses_only_public_plugin_sdk_import(self):
         source = (HELLO_PUBLIC / "src" / "index.ts").read_text(encoding="utf-8")

@@ -1,0 +1,27 @@
+{
+  "name": "vibress-plugin-hello-public",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "license": "MIT",
+  "description": "Reference external plugin for the Vibress Plugin SDK extension contribution ABI.",
+  "main": "./dist/index.mjs",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.mjs"
+    }
+  },
+  "files": [
+    "dist",
+    "README.md"
+  ],
+  "scripts": {
+    "typecheck": "tsc --noEmit",
+    "build": "tsc && node -e \"import fs from 'node:fs'; fs.renameSync('dist/index.js', 'dist/index.mjs');\""
+  },
+  "peerDependencies": {
+    "@vibress/plugin-sdk": "^1.0.0"
+  }
+}
