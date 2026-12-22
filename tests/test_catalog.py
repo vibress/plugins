@@ -12,7 +12,7 @@ class CatalogTests(unittest.TestCase):
                         status="candidate", review=dict(coreRevision="c"*40,
                         gates={g: dict(result="not-run", evidenceSha256=None) for g in c.GATES}))
         self.data = dict(schemaVersion=1, coreTag="main", sdkApiVersion="1.0.0",
-                         sdkPackageVersion="1.1.0", candidates=[self.row])
+                         sdkPackageVersion="1.2.0-rc.2", candidates=[self.row])
     def test_valid(self):
         self.assertEqual(c.lint(self.data), {"candidates":1,"approved":0})
     def test_no_approval(self):
